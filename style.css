@@ -1,126 +1,213 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    overflow: hidden;
-    height: 100vh;
-    -webkit-user-select: none;
-     background: radial-gradient(circle at center, #C04848 0%, #480048 90%);
+  overflow: hidden;
+  height: 100vh;
+  min-height: 100dvh;
+  -webkit-user-select: none;
+  user-select: none;
+  background: radial-gradient(circle at center, #c04848 0%, #480048 90%);
+  color: #fff;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
 }
 
-section, #main-container {
-    height: 100%;
+.app-shell,
+#main-container {
+  height: 100%;
 }
 
 #main-container {
-    position: relative;
-    padding: 15px;
-     max-width: 800px;
-     margin:  auto;
+  position: relative;
+  padding: 15px;
+  max-width: 800px;
+  margin: auto;
 }
 
 #controller-wrapper {
-    position: relative;
-    z-index: 11;
-    height: 100%;
+  position: relative;
+  z-index: 11;
+  height: 100%;
 }
 
-#add {
-    margin-top: 20px;
-    cursor: pointer;
+.icon-button,
+#controller {
+  border: 0;
+  appearance: none;
+  color: inherit;
+  font: inherit;
+}
+
+.add-button {
+  margin-top: 20px;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(100, 100, 100, 0.8);
+  display: grid;
+  place-items: center;
+}
+
+.plus-icon,
+.plus-icon::after {
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: #fff;
+  content: '';
+}
+
+.plus-icon::after {
+  transform: rotate(90deg);
 }
 
 #controller {
-    display: none;
-    border: 1px solid rgba(255, 255, 255, .6);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .15);
-    width: 120px;
-    height: 120px;
-    margin: auto;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    left: 0;
-    right: 0;
+  display: none;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  width: 120px;
+  height: 120px;
+  margin: auto;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  right: 0;
+  cursor: pointer;
+  place-items: center;
+}
+
+#controller:disabled {
+  cursor: default;
 }
 
 #controller .circle {
-    position: absolute;
-    z-index: -11;
-    left: -1px;
-    top: -3px;
-    width: 122px;
-    height: 122px;
-    transform: rotate(-90deg);
+  position: absolute;
+  z-index: -11;
+  left: -1px;
+  top: -3px;
+  width: 122px;
+  height: 122px;
+  transform: rotate(-90deg);
 }
 
 #controller .circle circle {
-    fill: none;
-    stroke: #fff;
+  fill: none;
+  stroke: #fff;
 }
 
 #controller .circle.progress circle {
-    stroke-width: 4px;
+  stroke-width: 4px;
+  transition: stroke-dashoffset 120ms linear;
 }
 
-#play {
-    width: 128px;
-    height: 66px;
-    margin: auto;
+.play-icon {
+  width: 0;
+  height: 0;
+  margin-left: 10px;
+  border-top: 30px solid transparent;
+  border-bottom: 30px solid transparent;
+  border-left: 44px solid #fff;
+}
+
+.pause-icon {
+  display: none;
+  width: 42px;
+  height: 56px;
+  background:
+    linear-gradient(#fff 0 0) left / 14px 100% no-repeat,
+    linear-gradient(#fff 0 0) right / 14px 100% no-repeat;
+}
+
+.app-shell[data-state='playing'] .play-icon {
+  display: none;
+}
+
+.app-shell[data-state='playing'] .pause-icon {
+  display: block;
 }
 
 #loader {
-    display: none;
-    width: 120px;
-    height: 120px;
-    margin: auto;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    left: 0;
-    right: 0;
+  display: none;
+  width: 120px;
+  height: 120px;
+  margin: auto;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  right: 0;
 }
 
-#loader img {
-    width: 100%;
-    animation: loader 2s ease-in-out infinite;
+.loader-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid rgba(255, 255, 255, 0.18);
+  border-top-color: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  animation: loader 2s ease-in-out infinite;
 }
 
 @keyframes loader {
-    100% {
-        transform: rotate(360deg);
-    }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 #visual-wrapper {
-    display: flex;
-    align-items: center;
-    position: absolute;
-    z-index: 1;
-    height: calc(100% - 30px);
-    width: calc(100% - 30px);
-    overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: absolute;
+  z-index: 1;
+  height: calc(100% - 30px);
+  width: calc(100% - 30px);
+  overflow: hidden;
 }
 
 #visualizer {
-    display: flex;
-    align-items: flex-end;
-    height: 130px;
-    -webkit-box-reflect: below 2px -webkit-gradient(linear, left top, left bottom,
-    from(transparent), color-stop(20%, transparent), to(rgba(255, 255, 255, 0.75)));
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-#visualizer .bar {
-    background: rgba(255, 255, 255, .3);
-    width: 2px;
-    margin-right: 3px;
+.app-shell[data-state='loading'] #loader,
+.app-shell[data-state='ready'] #controller,
+.app-shell[data-state='playing'] #controller,
+.app-shell[data-state='paused'] #controller,
+.app-shell[data-state='ended'] #controller {
+  display: grid;
 }
 
-#visualizer .bar:last-of-type {
-    margin-right: 0;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

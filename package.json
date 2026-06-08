@@ -1,0 +1,26 @@
+{
+  "name": "audio-visualizer",
+  "version": "10.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A modern native JavaScript rewrite of the 2016 Audio Visualizer pet project.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.27.0",
+    "@playwright/test": "^1.52.0",
+    "eslint": "^9.27.0",
+    "globals": "^16.2.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.5.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
